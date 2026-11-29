@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:">
+  <title>DSH 悬浮入口</title>
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <main id="launcher" aria-label="DSH 仪表盘悬浮入口">
+    <button id="orb" type="button" data-state="idle" aria-label="打开 DSH 仪表盘">
+      <span class="orb-ring"></span>
+      <span class="orb-core">DSH</span>
+      <span id="status-dot" class="status-dot" data-state="idle"></span>
+    </button>
+    <section id="tooltip" class="tooltip" aria-label="运行摘要">
+      <div class="tooltip-head"><b>运行监控</b><span id="tooltip-status" data-tone="idle">连接中</span></div>
+      <div class="tooltip-metrics">
+        <div><span>90 天可用率</span><b id="tooltip-uptime">—</b></div>
+        <div><span>当前热度</span><b id="tooltip-heat">—</b></div>
+      </div>
+      <div class="tooltip-foot"><span id="tooltip-counts">正在读取状态</span><span>点击打开</span></div>
+    </section>
+  </main>
+  <script src="../../shared/view-utils.js"></script>
+  <script src="launcher.js"></script>
+</body>
+</html>

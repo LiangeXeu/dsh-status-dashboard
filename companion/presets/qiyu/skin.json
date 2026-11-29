@@ -1,0 +1,341 @@
+{
+  "format": "dshskin/2",
+  "id": "qiyu",
+  "name": "绮羽 · 星晶",
+  "version": 3,
+  "canvas": {
+    "width": 1600,
+    "height": 1000
+  },
+  "viewport": {
+    "left": 30,
+    "top": 64,
+    "right": 30,
+    "bottom": 44
+  },
+  "window": {
+    "clipPath": "polygon(2% 1%, 18% 1%, 21% 4%, 42% 4%, 45% 1%, 68% 1%, 71% 3.5%, 96% 3.5%, 100% 0, 99% 14%, 100% 84%, 97% 100%, 77% 99%, 74% 96%, 53% 96%, 50% 99%, 28% 99%, 25% 96%, 3% 96%, 0 90%, 1% 66%, 0 24%, 1% 7%)",
+    "background": "transparent",
+    "radius": 26
+  },
+  "theme": {
+    "bg": "transparent",
+    "panel": "rgba(18, 20, 48, 0.82)",
+    "raised": "rgba(49, 43, 92, 0.88)",
+    "border": "rgba(199, 154, 255, 0.42)",
+    "divider": "rgba(190, 170, 255, 0.16)",
+    "text": "#f6efff",
+    "muted": "#b4a8d4",
+    "accent": "#c79aff",
+    "ok": "#69d6a4",
+    "warn": "#f2c14e",
+    "bad": "#ff6b7a",
+    "font": "\"Segoe UI Variable Text\", \"Microsoft YaHei\", sans-serif",
+    "fontSize": 20
+  },
+  "layers": [
+    {
+      "id": "title",
+      "type": "text",
+      "text": "绮羽 · 星晶运行监控",
+      "x": 60,
+      "y": 76,
+      "w": 1120,
+      "h": 72,
+      "z": 3,
+      "fontSize": 42,
+      "fontWeight": 650,
+      "color": "#f6efff",
+      "letterSpacing": 4
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "text": "DEEPSEEK HARNESS / CONSTELLATION STATUS",
+      "x": 62,
+      "y": 140,
+      "w": 1000,
+      "h": 34,
+      "z": 3,
+      "fontSize": 16,
+      "fontWeight": 500,
+      "color": "#b4a8d4",
+      "letterSpacing": 4
+    },
+    {
+      "id": "kpi",
+      "type": "module",
+      "module": "kpi",
+      "x": 60,
+      "y": 190,
+      "w": 1420,
+      "h": 170,
+      "z": 4,
+      "radius": 20,
+      "config": {
+        "title": "核心指标",
+        "subtitle": "LIVE KPI"
+      }
+    },
+    {
+      "id": "kpi-frame",
+      "type": "frame",
+      "x": 48,
+      "y": 178,
+      "w": 1444,
+      "h": 194,
+      "z": 5,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "repeat": "stretch"
+      },
+      "name": "kpi 边框"
+    },
+    {
+      "id": "status",
+      "type": "module",
+      "module": "status",
+      "x": 60,
+      "y": 390,
+      "w": 900,
+      "h": 400,
+      "z": 4,
+      "radius": 20,
+      "config": {
+        "title": "组件矩阵",
+        "subtitle": "COMPONENTS",
+        "limit": 12,
+        "showBars": true
+      }
+    },
+    {
+      "id": "status-frame",
+      "type": "frame",
+      "x": 48,
+      "y": 378,
+      "w": 924,
+      "h": 424,
+      "z": 5,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "heat",
+      "type": "module",
+      "module": "heat",
+      "x": 990,
+      "y": 390,
+      "w": 490,
+      "h": 230,
+      "z": 4,
+      "radius": 20,
+      "config": {
+        "title": "热度与情绪",
+        "subtitle": "HEAT",
+        "showTrend": false,
+        "showSentiment": true
+      }
+    },
+    {
+      "id": "heat-frame",
+      "type": "frame",
+      "x": 978,
+      "y": 378,
+      "w": 514,
+      "h": 254,
+      "z": 5,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "trend",
+      "type": "module",
+      "module": "trend",
+      "x": 990,
+      "y": 640,
+      "w": 490,
+      "h": 150,
+      "z": 4,
+      "radius": 20,
+      "config": {
+        "title": "声量趋势",
+        "subtitle": "24H TREND"
+      }
+    },
+    {
+      "id": "trend-frame",
+      "type": "frame",
+      "x": 978,
+      "y": 628,
+      "w": 514,
+      "h": 174,
+      "z": 5,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "topics",
+      "type": "module",
+      "module": "topics",
+      "x": 60,
+      "y": 820,
+      "w": 700,
+      "h": 140,
+      "z": 4,
+      "radius": 18,
+      "config": {
+        "title": "热门话题",
+        "subtitle": "TOPICS",
+        "limit": 20,
+        "compact": true
+      }
+    },
+    {
+      "id": "topics-frame",
+      "type": "frame",
+      "x": 48,
+      "y": 808,
+      "w": 724,
+      "h": 164,
+      "z": 5,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "feed",
+      "type": "module",
+      "module": "feed",
+      "source": "heat",
+      "x": 790,
+      "y": 820,
+      "w": 690,
+      "h": 140,
+      "z": 4,
+      "radius": 18,
+      "config": {
+        "title": "实时信息流",
+        "subtitle": "FEED",
+        "limit": 30,
+        "compact": true
+      }
+    },
+    {
+      "id": "feed-frame",
+      "type": "frame",
+      "x": 778,
+      "y": 808,
+      "w": 714,
+      "h": 164,
+      "z": 5,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          24,
+          24,
+          24,
+          24
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "corner-tl",
+      "type": "decoration",
+      "placement": "front",
+      "x": 20,
+      "y": -40,
+      "w": 240,
+      "h": 240,
+      "z": 30,
+      "src": "ornament.svg",
+      "opacity": 0.82,
+      "hit": true
+    },
+    {
+      "id": "corner-tr",
+      "type": "decoration",
+      "placement": "front",
+      "x": 1340,
+      "y": -40,
+      "w": 240,
+      "h": 240,
+      "z": 30,
+      "rotation": 90,
+      "src": "ornament.svg",
+      "opacity": 0.82,
+      "hit": true
+    },
+    {
+      "id": "corner-bl",
+      "type": "decoration",
+      "placement": "front",
+      "x": 20,
+      "y": 880,
+      "w": 240,
+      "h": 240,
+      "z": 30,
+      "rotation": -90,
+      "src": "ornament.svg",
+      "opacity": 0.82,
+      "hit": true
+    },
+    {
+      "id": "corner-br",
+      "type": "decoration",
+      "placement": "front",
+      "x": 1340,
+      "y": 880,
+      "w": 240,
+      "h": 240,
+      "z": 30,
+      "rotation": 180,
+      "src": "ornament.svg",
+      "opacity": 0.82,
+      "hit": true
+    }
+  ]
+}

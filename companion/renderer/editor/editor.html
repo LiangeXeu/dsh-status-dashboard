@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:">
+  <title>DSH Skin Studio 0.6.0</title>
+  <link rel="stylesheet" href="./editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark"></span><div><b>DSH SKIN STUDIO</b><small>0.6.0 · 异形皮肤可视化编辑器</small></div></div>
+    <div class="document-title"><select id="presetSelect" aria-label="内置皮肤预设"></select><input id="skinName" aria-label="皮肤名称" value="异形状态面板"><span id="dirty">已保存</span></div>
+    <div class="top-actions">
+      <button id="undo" class="ghost" title="撤销 Ctrl+Z">撤销</button>
+      <button id="redo" class="ghost" title="重做 Ctrl+Y">重做</button>
+      <button id="import" class="ghost">导入</button>
+      <button id="export" class="ghost">导出 .dshskin</button>
+      <button id="resetPreset" class="primary">恢复预设</button>
+    </div>
+  </header>
+
+  <main class="editor-grid">
+    <aside class="left-panel">
+      <div class="panel-tabs"><button class="active" data-tab="layers">图层</button><button data-tab="assets">素材</button></div>
+      <section id="layersTab" class="tab-page">
+        <div class="panel-heading"><span>图层栈</span><small>上层覆盖下层</small></div>
+        <div id="layerList" class="layer-list"></div>
+        <div class="add-layer">
+          <span>添加图层</span>
+          <div class="add-grid">
+            <button data-add="module">数据模块</button>
+            <button data-add="text">文本</button>
+            <button data-add="shape">形状</button>
+            <button data-add="decoration">越界装饰</button>
+          </div>
+        </div>
+      </section>
+      <section id="assetsTab" class="tab-page hidden">
+        <div class="panel-heading"><span>素材库</span><small>仅本地使用</small></div>
+        <p class="hint">装饰层可以放在窗口轮廓之外。图片会以 data URL 写入皮肤文件，不会上传。</p>
+        <button id="importAsset" class="wide">导入 PNG / SVG / WebP</button>
+        <div id="assetGrid" class="asset-grid"></div>
+        <div class="asset-note">公版路径建议使用几何 SVG；第三方图片需自行确认分发许可。</div>
+      </section>
+    </aside>
+
+    <section class="center-panel">
+      <div class="canvas-toolbar">
+        <div><b>画布</b><span id="canvasSize">1920 × 1080</span><span class="divider"></span><span id="viewportSize">透明视口 2280 × 1440</span><span id="previewWarnings" class="preview-warnings"></span></div>
+        <div><span>底色</span><button class="mini active" data-backdrop="checker">棋盘</button><button class="mini" data-backdrop="dark">深色</button><button class="mini" data-backdrop="light">浅色</button><span class="divider"></span><button id="safeAreaToggle" class="mini" aria-pressed="false">安全区</button><span id="zoomLabel">适配</span><button id="fitView" class="mini">适配画布</button></div>
+      </div>
+      <div id="previewStage" class="preview-stage">
+        <div id="safeArea" class="safe-area hidden"><span>顶部控件安全区</span><span>底部状态安全区</span></div>
+        <div id="previewFit" class="preview-fit"></div>
+        <div id="emptyState" class="empty-state hidden">从左侧添加一个图层开始</div>
+      </div>
+      <div class="code-drawer">
+        <div class="code-head"><b>皮肤代码</b><span>dshskin/2 · JSON</span><button id="applyCode" class="mini primary">应用代码</button></div>
+        <textarea id="codeEditor" spellcheck="false" aria-label="皮肤 JSON 代码"></textarea>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="panel-heading"><span>属性</span><small id="selectedType">未选择</small></div>
+      <div id="properties" class="properties"><div class="no-selection">选择画布中的图层或左侧图层项</div></div>
+    </aside>
+  </main>
+
+  <input id="skinFile" type="file" accept=".json,.dshskin,application/json" hidden>
+  <input id="assetFile" type="file" accept="image/png,image/svg+xml,image/webp" hidden>
+  <div id="toast" class="toast"></div>
+  <script src="../../shared/skin-runtime.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

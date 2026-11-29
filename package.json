@@ -1,9 +1,9 @@
 {
   "name": "dsh-status-dashboard",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "private": false,
   "type": "module",
-  "description": "DeepSeek 运行与热度仪表盘：标题栏状态按钮，四套皮肤，20 条全球 AI 话题，HN / GitHub / AI 媒体三路信息流，全分辨率自适应布局。",
+  "description": "DeepSeek 运行与热度仪表盘：右上角入口、透明悬浮入口、按需独立仪表盘与异形皮肤工作室。",
   "icon": "assets/icon.svg",
   "keywords": [
     "dsh",
@@ -13,12 +13,9 @@
     "dashboard",
     "heat",
     "sentiment",
-    "theme",
     "skin",
-    "cordis",
-    "ai-news",
-    "rss",
-    "responsive"
+    "electron",
+    "ai-news"
   ],
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -34,13 +31,15 @@
   "files": [
     "lib",
     "assets",
+    "companion",
     "client.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
+    "NOTICE",
     "MARKET.md",
     "docs",
-    "NOTICE"
+    "install.ps1"
   ],
   "dsh": {
     "bundle": {
@@ -48,6 +47,7 @@
     },
     "compatibility": {
       "dshReleases": {
+        "2.0.24-next": "compatible",
         "0.2.1-rc.4": "compatible"
       }
     },
@@ -58,7 +58,9 @@
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "check": "node --check client.js && node --check lib/index.js && node --check lib/status.js && node --check lib/heat.js && node --check lib/search.js"
+    "test:gui": "node test/gui-smoke.mjs",
+    "test:gui:real": "node test/gui-smoke.mjs --real",
+    "check": "node --check client.js && node --check lib/index.js && node --check lib/desktop-launcher.js && node --check lib/data/status.js && node --check lib/data/heat.js && node --check lib/data/search.js && node --check lib/data/plugin-feed.js && node --check lib/data/ai-feed.js && node --check companion/preload.cjs && node --check companion/shared/view-utils.js && node --check companion/shared/skin-runtime.js && node --check companion/src/main.cjs && node --check companion/src/security.cjs && node --check companion/src/data-service.cjs && node --check companion/src/skin-service.cjs && node --check companion/src/window-manager.cjs && node --check companion/src/ipc.cjs && node --check companion/renderer/launcher/launcher.js && node --check companion/renderer/dashboard/dashboard.js && node --check companion/renderer/editor/editor.js"
   },
   "repository": {
     "type": "git",

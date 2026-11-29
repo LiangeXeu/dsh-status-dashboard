@@ -1,16 +1,25 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 
 process.env.DSH_STATUS_DISABLE_WARMUP = '1';
+process.env.DSH_STATUS_DISABLE_BRIDGE_ENDPOINT = '1';
 const { apply } = await import('../lib/index.js');
 
 let handler;
+const cleanups = [];
 const ctx = {
-  effect: (fn) => fn(),
+  effect: (fn) => {
+    const cleanup = fn();
+    if (typeof cleanup === 'function') cleanups.push(cleanup);
+    return cleanup;
+  },
   webServer: { register: (spec) => { handler = spec.handler; return () => {}; } },
   get: () => undefined,
 };
 apply(ctx);
+after(() => {
+  for (const cleanup of cleanups.reverse()) cleanup();
+});
 
 function makeRes() {
   return {
@@ -45,6 +54,18 @@ test('github-plugins 路由返回 200 与插件条目', async () => {
   } finally {
     globalThis.fetch = old;
   }
+});
+
+test('desktop launch 路由只允许 POST 且拒绝未知动作', async () => {
+  const getRes = makeRes();
+  await handler({ method: 'GET', url: '/dsh-status-2417/desktop/launch' }, getRes);
+  assert.equal(getRes.statusCode, 405);
+  assert.equal(getRes.headers.allow, 'POST');
+
+  const postRes = makeRes();
+  await handler({ method: 'POST', url: '/dsh-status-2417/desktop/launch?action=shell' }, postRes);
+  assert.equal(postRes.statusCode, 503);
+  assert.match(JSON.parse(postRes.body).error, /unsupported companion action/);
 });
 
 test('未知路由 404，非 GET 405', async () => {

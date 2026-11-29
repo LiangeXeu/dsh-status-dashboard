@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getGithubPlugins, peekGithubPlugins, __resetGithubPluginsForTests } from '../lib/plugin-feed.js';
+import { getGithubPlugins, peekGithubPlugins, __resetGithubPluginsForTests } from '../lib/data/plugin-feed.js';
 
 function repo(id, name, minutesAgo, stars = 0) {
   return {

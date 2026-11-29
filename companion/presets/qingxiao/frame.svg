@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10283d" stop-opacity=".97"/>
+      <stop offset=".48" stop-color="#091827" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#152b43" stop-opacity=".98"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fe7ff" stop-opacity=".25"/>
+      <stop offset=".22" stop-color="#9be9ff" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#4c88b8" stop-opacity=".45"/>
+      <stop offset=".82" stop-color="#b7f4ff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#5d8fb8" stop-opacity=".25"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".18" r=".7">
+      <stop offset="0" stop-color="#3b86b8" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#3b86b8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#8bdfff" stroke-opacity=".045"/>
+    </pattern>
+    <pattern id="waves" width="240" height="120" patternUnits="userSpaceOnUse">
+      <path d="M0 72C36 40 60 104 96 72S156 40 192 72s36 32 48 24" fill="none" stroke="#77c9ee" stroke-opacity=".08" stroke-width="2"/>
+      <path d="M0 92C36 60 60 124 96 92S156 60 192 92s36 32 48 24" fill="none" stroke="#77c9ee" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <rect y="760" width="1920" height="320" fill="url(#waves)"/>
+  <path d="M36 150V72h96M1788 72h96v78M36 930v78h96M1788 1008h96v-78" fill="none" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M70 188v-70h70M1780 118h70v70M70 892v70h70M1780 962h70v-70" fill="none" stroke="#8be6ff" stroke-opacity=".28" stroke-width="1"/>
+  <path d="M120 54h520l44 30h610l42-30h464" fill="none" stroke="url(#edge)" stroke-width="2" stroke-opacity=".8"/>
+  <path d="M120 1026h520l44-30h610l42 30h464" fill="none" stroke="url(#edge)" stroke-width="2" stroke-opacity=".55"/>
+  <g fill="none" stroke="#9be9ff" stroke-opacity=".16">
+    <circle cx="1740" cy="170" r="120"/>
+    <circle cx="1740" cy="170" r="92"/>
+    <path d="M1620 170h240M1740 50v240M1654 84l172 172M1826 84l-172 172"/>
+  </g>
+  <g fill="#a9f0ff">
+    <circle cx="120" cy="54" r="3"/><circle cx="1800" cy="54" r="3"/>
+    <circle cx="120" cy="1026" r="3"/><circle cx="1800" cy="1026" r="3"/>
+  </g>
+</svg>

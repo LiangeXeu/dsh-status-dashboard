@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getHeat, __resetHeatForTests, scoreText } from '../lib/heat.js';
+import { getHeat, __resetHeatForTests, scoreText } from '../lib/data/heat.js';
 
 const now = Date.now();
 const rss = '<rss><channel><item><title>DeepSeek 发布新版本</title><link>https://example.com/a</link><description>DeepSeek 更新</description><pubDate>' + new Date(now).toUTCString() + '</pubDate></item></channel></rss>';

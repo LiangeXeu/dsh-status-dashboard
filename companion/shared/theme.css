@@ -1,0 +1,16 @@
+:root {
+  color-scheme: dark;
+  --dsh-bg: #07131f;
+  --dsh-panel: rgba(9, 27, 43, 0.96);
+  --dsh-raised: rgba(18, 47, 70, 0.72);
+  --dsh-border: rgba(120, 205, 242, 0.28);
+  --dsh-border-strong: rgba(120, 205, 242, 0.52);
+  --dsh-divider: rgba(120, 205, 242, 0.14);
+  --dsh-text: #e8f7ff;
+  --dsh-muted: #82a9bd;
+  --dsh-accent: #77ddff;
+  --dsh-ok: #69d6a4;
+  --dsh-warn: #f2c14e;
+  --dsh-bad: #ff6b7a;
+  --dsh-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei", sans-serif;
+}

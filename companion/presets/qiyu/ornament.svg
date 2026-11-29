@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0ff"/>
+      <stop offset=".45" stop-color="#c79aff"/>
+      <stop offset="1" stop-color="#79e9ff"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+  </defs>
+  <path d="M130 18L158 82l70 28-52 46 8 76-64-34-70 30 18-74-50-50 74-14Z" fill="#b98cff" opacity=".28" filter="url(#glow)"/>
+  <path d="M130 18L158 82l70 28-52 46 8 76-64-34-70 30 18-74-50-50 74-14Z" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <path d="M130 18v168M58 110l144 0M80 60l100 100M180 60L80 160" fill="none" stroke="url(#g)" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="130" cy="110" r="30" fill="#161a3c" fill-opacity=".72" stroke="url(#g)" stroke-width="2"/>
+  <path d="M130 88l8 14 14 8-14 8-8 14-8-14-14-8 14-8Z" fill="url(#g)"/>
+  <g fill="#f6eaff"><circle cx="130" cy="18" r="4"/><circle cx="228" cy="110" r="4"/><circle cx="142" cy="232" r="4"/><circle cx="22" cy="166" r="4"/></g>
+</svg>

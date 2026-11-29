@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getAiFeed, __resetAiFeedForTests, parseAiRss, AI_FEED_SOURCES } from '../lib/ai-feed.js';
+import { getAiFeed, __resetAiFeedForTests, parseAiRss, AI_FEED_SOURCES } from '../lib/data/ai-feed.js';
 
 const originalFetch = globalThis.fetch;
 const HOUR = 3_600_000;

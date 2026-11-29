@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getAiTopics, TOPIC_LIMIT, DEEPSEEK_QUOTA, SEARCH_COUNT } from '../lib/search.js';
+import { getAiTopics, TOPIC_LIMIT, DEEPSEEK_QUOTA, SEARCH_COUNT } from '../lib/data/search.js';
 
 const originalFetch = globalThis.fetch;
 

@@ -1,0 +1,10 @@
+{
+  "name": "dsh-status-dashboard-companion",
+  "version": "0.6.0",
+  "private": true,
+  "description": "DeepSeek Harness 状态仪表盘的 Electron 独立窗口运行时。",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron ."
+  }
+}

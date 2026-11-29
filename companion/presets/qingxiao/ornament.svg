@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="1250" viewBox="0 0 520 1250">
+  <defs>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5fbff" stop-opacity=".96"/>
+      <stop offset=".32" stop-color="#66c9ef" stop-opacity=".78"/>
+      <stop offset=".68" stop-color="#2d618d" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#9be9ff" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bff6ff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#3d79a6" stop-opacity=".15"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <path d="M410 70L250 210l72 180-132 210 104 160-58 250 140 90 82-270-24-210 96-190-58-180Z" fill="#63d5ff" opacity=".22" filter="url(#glow)"/>
+  <path d="M410 70L250 210l72 180-132 210 104 160-58 250 140 90 82-270-24-210 96-190-58-180Z" fill="url(#crystal)" stroke="#d9fbff" stroke-opacity=".72" stroke-width="2"/>
+  <path d="M410 70L338 390l-148 210 104 160-58 250M322 390l148-180M250 210l172 180M190 600l214-30M236 760l168-30" fill="none" stroke="#e8fdff" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M92 250C190 170 304 188 392 260 320 250 250 274 198 318 168 342 132 330 92 250Z" fill="url(#wing)" stroke="#bff6ff" stroke-opacity=".45"/>
+  <path d="M54 390C176 300 312 330 426 414 336 392 258 420 204 470 160 508 106 472 54 390Z" fill="url(#wing)" stroke="#bff6ff" stroke-opacity=".35"/>
+  <path d="M86 552C196 486 316 512 404 584 330 564 264 588 218 630 178 666 124 632 86 552Z" fill="url(#wing)" stroke="#bff6ff" stroke-opacity=".28"/>
+  <g fill="#dffcff">
+    <circle cx="410" cy="70" r="5"/><circle cx="190" cy="600" r="4"/><circle cx="378" cy="1070" r="4"/>
+  </g>
+</svg>

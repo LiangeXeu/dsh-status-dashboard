@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { parsePage, buildSummary } from '../lib/status.js';
+import { parsePage, buildSummary } from '../lib/data/status.js';
 
 const html = readFileSync(new URL('./fixtures/status.html', import.meta.url), 'utf8');
 

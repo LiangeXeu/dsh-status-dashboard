@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:">
+  <title>DSH 运行监控</title>
+  <link rel="stylesheet" href="../../shared/theme.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="titlebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div><b>DeepSeek 运行监控</b><small>0.6.0 · 独立仪表盘</small></div>
+      </div>
+      <div class="actions">
+        <label class="skin-picker">皮肤
+          <select id="skin-select" aria-label="选择仪表盘皮肤">
+            <option value="classic">经典紧凑</option>
+            <option value="qingxiao">清宵 · 星潮</option>
+            <option value="qiyu">绮羽 · 星晶</option>
+          </select>
+        </label>
+        <button id="editor" class="text-button" type="button">皮肤编辑器</button>
+        <button id="refresh" class="text-button" type="button" aria-label="刷新全部数据">刷新</button>
+        <button id="pin" type="button" aria-pressed="false">置顶</button>
+        <button id="minimize" type="button" aria-label="最小化">—</button>
+        <button id="close" type="button" aria-label="关闭">×</button>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="仪表盘模块">
+      <article class="card kpi" data-module="kpi">
+        <header class="card-head"><h2>运行 KPI</h2><span id="kpi-source">SUMMARY</span></header>
+        <div id="kpi-body" class="card-body"><div class="skeleton-stack"><i></i><i></i><i></i></div></div>
+      </article>
+
+      <article class="card components" data-module="components">
+        <header class="card-head"><h2>组件矩阵</h2><span id="components-count">SUMMARY</span></header>
+        <div id="components-body" class="card-body scrollable"><div class="skeleton-stack"><i></i><i></i><i></i><i></i></div></div>
+      </article>
+
+      <article class="card trend" data-module="trend">
+        <header class="card-head">
+          <h2>声量趋势</h2>
+          <div class="range" role="group" aria-label="趋势时间范围">
+            <button type="button" data-range="hourly" aria-pressed="true">24H</button>
+            <button type="button" data-range="daily" aria-pressed="false">7D</button>
+          </div>
+        </header>
+        <div id="trend-body" class="card-body"><div class="skeleton-stack"><i></i><i></i></div></div>
+      </article>
+
+      <article class="card heat" data-module="heat">
+        <header class="card-head"><h2>热度与情绪</h2><span>HEAT</span></header>
+        <div id="heat-body" class="card-body"><div class="skeleton-stack"><i></i><i></i><i></i></div></div>
+      </article>
+
+      <article class="card topics" data-module="topics">
+        <header class="card-head"><h2>热门话题</h2><div class="topic-actions"><span id="topics-count">TOPICS</span><button id="ai-topics" type="button" aria-pressed="false" title="点击启用 AI 话题搜索，每 30 分钟自动更新">AI 搜索</button></div></header>
+        <div id="topics-body" class="card-body scrollable"><div class="skeleton-stack"><i></i><i></i><i></i></div></div>
+      </article>
+
+      <article class="card feed" data-module="feed">
+        <header class="card-head">
+          <h2>实时信息流</h2>
+          <div class="feed-tabs" role="group" aria-label="信息流来源">
+            <button type="button" data-feed="all" aria-pressed="true">全部</button>
+            <button type="button" data-feed="hn" aria-pressed="false">HN</button>
+            <button type="button" data-feed="plugins" aria-pressed="false">插件</button>
+            <button type="button" data-feed="media" aria-pressed="false">AI 媒体</button>
+          </div>
+        </header>
+        <div id="feed-body" class="card-body scrollable"><div class="skeleton-stack"><i></i><i></i><i></i></div></div>
+      </article>
+    </section>
+
+    <section id="skin-stage" class="skin-stage" aria-label="皮肤仪表盘" hidden>
+      <div id="skin-mount" class="skin-mount"></div>
+    </section>
+
+    <footer>
+      <div class="footer-status"><span id="connection" class="connection" data-state="loading">正在连接 DSH</span><span id="updated"></span></div>
+      <span>R 刷新 · Esc 关闭</span>
+    </footer>
+  </main>
+  <script src="../../shared/view-utils.js"></script>
+  <script src="../../shared/skin-runtime.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

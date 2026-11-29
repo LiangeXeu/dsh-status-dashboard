@@ -1,0 +1,189 @@
+{
+  "format": "dshskin/2",
+  "id": "qingxiao",
+  "name": "清宵 · 星潮",
+  "version": 3,
+  "canvas": {
+    "width": 1600,
+    "height": 1000
+  },
+  "viewport": {
+    "left": 30,
+    "top": 64,
+    "right": 30,
+    "bottom": 44
+  },
+  "window": {
+    "clipPath": "polygon(3% 1%, 20% 1%, 23% 3.5%, 43% 3.5%, 46% 1%, 69% 1%, 72% 3%, 95% 3%, 99% 0, 100% 10%, 99% 87%, 96% 99%, 74% 99%, 71% 96%, 51% 96%, 48% 99%, 26% 99%, 23% 96%, 3% 96%, 0 90%, 1% 62%, 0 28%, 1% 8%)",
+    "background": "transparent",
+    "radius": 0
+  },
+  "theme": {
+    "bg": "transparent",
+    "panel": "rgba(8, 24, 39, 0.78)",
+    "raised": "rgba(27, 62, 89, 0.82)",
+    "border": "rgba(127, 226, 255, 0.38)",
+    "divider": "rgba(127, 226, 255, 0.15)",
+    "text": "#eafaff",
+    "muted": "#8fb8cc",
+    "accent": "#83e6ff",
+    "ok": "#69d6a4",
+    "warn": "#f2c14e",
+    "bad": "#ff6b7a",
+    "font": "\"Segoe UI Variable Text\", \"Microsoft YaHei\", sans-serif",
+    "fontSize": 20
+  },
+  "layers": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "name": "清宵星潮底",
+      "x": 0,
+      "y": 0,
+      "w": 1600,
+      "h": 1000,
+      "z": 1,
+      "src": "frame.svg",
+      "nineSlice": {
+        "enabled": false
+      }
+    },
+    {
+      "id": "top-line",
+      "type": "shape",
+      "shape": "rect",
+      "x": 60,
+      "y": 166,
+      "w": 620,
+      "h": 3,
+      "z": 2,
+      "fill": "#83e6ff",
+      "opacity": 0.75
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "text": "清宵 · 星潮运行监控",
+      "x": 60,
+      "y": 76,
+      "w": 1100,
+      "h": 72,
+      "z": 3,
+      "fontSize": 42,
+      "fontWeight": 650,
+      "color": "#eafaff",
+      "letterSpacing": 4
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "text": "DEEPSEEK HARNESS / LIVE STATUS",
+      "x": 62,
+      "y": 140,
+      "w": 900,
+      "h": 34,
+      "z": 3,
+      "fontSize": 16,
+      "fontWeight": 500,
+      "color": "#8fb8cc",
+      "letterSpacing": 5
+    },
+    {
+      "id": "kpi",
+      "type": "module",
+      "module": "kpi",
+      "x": 60,
+      "y": 190,
+      "w": 1420,
+      "h": 170,
+      "z": 4,
+      "radius": 18,
+      "config": {
+        "title": "核心指标",
+        "subtitle": "LIVE KPI"
+      }
+    },
+    {
+      "id": "status",
+      "type": "module",
+      "module": "status",
+      "x": 60,
+      "y": 390,
+      "w": 900,
+      "h": 400,
+      "z": 4,
+      "radius": 18,
+      "config": {
+        "title": "组件矩阵",
+        "subtitle": "COMPONENTS",
+        "limit": 12,
+        "showBars": true
+      }
+    },
+    {
+      "id": "heat",
+      "type": "module",
+      "module": "heat",
+      "x": 990,
+      "y": 390,
+      "w": 490,
+      "h": 400,
+      "z": 4,
+      "radius": 18,
+      "config": {
+        "title": "热度与情绪",
+        "subtitle": "HEAT",
+        "showTrend": true,
+        "showSentiment": true
+      }
+    },
+    {
+      "id": "topics",
+      "type": "module",
+      "module": "topics",
+      "x": 60,
+      "y": 820,
+      "w": 700,
+      "h": 140,
+      "z": 4,
+      "radius": 14,
+      "config": {
+        "title": "热门话题",
+        "subtitle": "TOPICS",
+        "limit": 20,
+        "compact": true
+      }
+    },
+    {
+      "id": "feed",
+      "type": "module",
+      "module": "feed",
+      "source": "heat",
+      "x": 790,
+      "y": 820,
+      "w": 690,
+      "h": 140,
+      "z": 4,
+      "radius": 14,
+      "config": {
+        "title": "实时信息流",
+        "subtitle": "FEED",
+        "limit": 30,
+        "compact": true
+      }
+    },
+    {
+      "id": "crystal",
+      "type": "decoration",
+      "placement": "front",
+      "x": 1490,
+      "y": 190,
+      "w": 180,
+      "h": 720,
+      "z": 30,
+      "src": "ornament.svg",
+      "opacity": 0.96,
+      "hit": true
+    }
+  ]
+}

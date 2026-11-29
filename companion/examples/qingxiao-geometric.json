@@ -1,0 +1,210 @@
+{
+  "format": "dshskin/2",
+  "id": "example-qingxiao-geometric",
+  "name": "清宵 · 几何研究例",
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "viewport": {
+    "left": 180,
+    "top": 180,
+    "right": 180,
+    "bottom": 180
+  },
+  "window": {
+    "clipPath": "polygon(2% 4%, 22% 4%, 25% 1%, 48% 1%, 51% 3%, 74% 3%, 77% 1%, 98% 1%, 99% 8%, 99% 92%, 96% 97%, 75% 97%, 72% 99%, 49% 99%, 46% 96%, 23% 96%, 20% 98%, 3% 98%, 1% 91%, 1% 10%)",
+    "background": "#07131f",
+    "drag": {
+      "x": 70,
+      "y": 42,
+      "w": 900,
+      "h": 74
+    }
+  },
+  "theme": {
+    "bg": "#06111b",
+    "panel": "rgba(8, 28, 43, .94)",
+    "raised": "rgba(15, 49, 68, .96)",
+    "border": "rgba(143, 224, 255, .44)",
+    "divider": "rgba(120, 205, 242, 0.16)",
+    "text": "#e8f7ff",
+    "muted": "#82a9bd",
+    "accent": "#a5e8ff",
+    "ok": "#7fd4a8",
+    "warn": "#f0b84a",
+    "bad": "#e07070",
+    "font": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+    "fontSize": 20
+  },
+  "layers": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "name": "九宫格外框",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 1,
+      "src": "../skins/default/assets/frame.svg",
+      "opacity": 1,
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          42,
+          42,
+          42,
+          42
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "top-accent",
+      "type": "shape",
+      "name": "顶部高光",
+      "shape": "rect",
+      "x": 150,
+      "y": 58,
+      "w": 760,
+      "h": 5,
+      "z": 2,
+      "fill": "#77ddff",
+      "opacity": 0.8
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "name": "标题",
+      "text": "清宵 / 运行监控",
+      "x": 150,
+      "y": 86,
+      "w": 980,
+      "h": 58,
+      "z": 3,
+      "fontSize": 34,
+      "fontWeight": 650,
+      "color": "#e8f7ff",
+      "letterSpacing": 3
+    },
+    {
+      "id": "kpi",
+      "type": "module",
+      "name": "核心指标",
+      "module": "kpi",
+      "x": 110,
+      "y": 180,
+      "w": 1700,
+      "h": 190,
+      "z": 4,
+      "hit": true,
+      "config": {
+        "title": "核心指标",
+        "showHeat": true,
+        "showSentiment": true
+      }
+    },
+    {
+      "id": "status",
+      "type": "module",
+      "name": "组件矩阵",
+      "module": "status",
+      "x": 110,
+      "y": 400,
+      "w": 1010,
+      "h": 500,
+      "z": 4,
+      "hit": true,
+      "shape": "polygon(0 22px, 22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%)",
+      "config": {
+        "title": "组件矩阵",
+        "limit": 8,
+        "showBars": true
+      }
+    },
+    {
+      "id": "heat",
+      "type": "module",
+      "name": "热度指标",
+      "module": "heat",
+      "x": 1150,
+      "y": 400,
+      "w": 660,
+      "h": 230,
+      "z": 4,
+      "hit": true,
+      "shape": "polygon(0 22px, 22px 0, 100% 0, 100% 100%, 0 100%)",
+      "config": {
+        "title": "热度指标",
+        "showTrend": false,
+        "showSentiment": true
+      }
+    },
+    {
+      "id": "trend",
+      "type": "module",
+      "name": "24 小时趋势",
+      "module": "trend",
+      "x": 1150,
+      "y": 660,
+      "w": 660,
+      "h": 240,
+      "z": 4,
+      "hit": true,
+      "shape": "polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%)",
+      "config": {
+        "title": "24 小时趋势"
+      }
+    },
+    {
+      "id": "topics",
+      "type": "module",
+      "name": "话题推荐",
+      "module": "topics",
+      "x": 110,
+      "y": 930,
+      "w": 820,
+      "h": 104,
+      "z": 4,
+      "hit": true,
+      "config": {
+        "title": "话题推荐",
+        "limit": 3,
+        "compact": true
+      }
+    },
+    {
+      "id": "feed",
+      "type": "module",
+      "name": "实时信息流",
+      "module": "feed",
+      "x": 960,
+      "y": 930,
+      "w": 850,
+      "h": 104,
+      "z": 4,
+      "hit": true,
+      "config": {
+        "title": "实时信息流",
+        "limit": 3,
+        "compact": true
+      }
+    },
+    {
+      "id": "edge-art",
+      "type": "decoration",
+      "name": "青蓝几何晶饰",
+      "placement": "back",
+      "x": 1500,
+      "y": -120,
+      "w": 520,
+      "h": 900,
+      "z": 20,
+      "src": "../skins/default/assets/decoration.svg",
+      "opacity": 0.28,
+      "hit": true
+    }
+  ]
+}

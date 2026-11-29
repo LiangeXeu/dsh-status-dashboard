@@ -1,0 +1,210 @@
+{
+  "format": "dshskin/2",
+  "id": "example-qiyu-geometric",
+  "name": "绮羽 · 几何研究例",
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "viewport": {
+    "left": 180,
+    "top": 180,
+    "right": 180,
+    "bottom": 180
+  },
+  "window": {
+    "clipPath": "polygon(3% 2%, 20% 2%, 23% 0, 46% 0, 49% 2%, 76% 2%, 79% 0, 97% 0, 100% 5%, 100% 94%, 97% 98%, 78% 98%, 75% 100%, 51% 100%, 48% 97%, 22% 97%, 19% 100%, 3% 98%, 0 93%, 0 7%)",
+    "background": "#07131f",
+    "drag": {
+      "x": 70,
+      "y": 42,
+      "w": 900,
+      "h": 74
+    }
+  },
+  "theme": {
+    "bg": "#080b18",
+    "panel": "rgba(17, 23, 48, .94)",
+    "raised": "rgba(35, 42, 82, .96)",
+    "border": "rgba(168, 220, 255, .40)",
+    "divider": "rgba(120, 205, 242, 0.16)",
+    "text": "#e8f7ff",
+    "muted": "#82a9bd",
+    "accent": "#b8a8ff",
+    "ok": "#7fd4a8",
+    "warn": "#f0b84a",
+    "bad": "#e07070",
+    "font": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+    "fontSize": 20
+  },
+  "layers": [
+    {
+      "id": "frame",
+      "type": "frame",
+      "name": "九宫格外框",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 1,
+      "src": "../skins/default/assets/frame.svg",
+      "opacity": 1,
+      "nineSlice": {
+        "enabled": true,
+        "slice": [
+          42,
+          42,
+          42,
+          42
+        ],
+        "repeat": "stretch"
+      }
+    },
+    {
+      "id": "top-accent",
+      "type": "shape",
+      "name": "顶部高光",
+      "shape": "rect",
+      "x": 150,
+      "y": 58,
+      "w": 760,
+      "h": 5,
+      "z": 2,
+      "fill": "#77ddff",
+      "opacity": 0.8
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "name": "标题",
+      "text": "绮羽 / 运行监控",
+      "x": 150,
+      "y": 86,
+      "w": 980,
+      "h": 58,
+      "z": 3,
+      "fontSize": 34,
+      "fontWeight": 650,
+      "color": "#e8f7ff",
+      "letterSpacing": 3
+    },
+    {
+      "id": "kpi",
+      "type": "module",
+      "name": "核心指标",
+      "module": "kpi",
+      "x": 110,
+      "y": 180,
+      "w": 1700,
+      "h": 190,
+      "z": 4,
+      "hit": true,
+      "config": {
+        "title": "核心指标",
+        "showHeat": true,
+        "showSentiment": true
+      }
+    },
+    {
+      "id": "heat",
+      "type": "module",
+      "name": "热度",
+      "module": "heat",
+      "x": 110,
+      "y": 400,
+      "w": 520,
+      "h": 500,
+      "z": 4,
+      "hit": true,
+      "shape": "polygon(0 28px, 28px 0, 100% 0, 100% 100%, 0 100%)",
+      "config": {
+        "title": "热度",
+        "showTrend": false,
+        "showSentiment": true
+      }
+    },
+    {
+      "id": "status",
+      "type": "module",
+      "name": "组件矩阵",
+      "module": "status",
+      "x": 660,
+      "y": 400,
+      "w": 600,
+      "h": 500,
+      "z": 4,
+      "hit": true,
+      "shape": "polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%)",
+      "config": {
+        "title": "组件矩阵",
+        "limit": 8,
+        "showBars": true
+      }
+    },
+    {
+      "id": "trend",
+      "type": "module",
+      "name": "趋势",
+      "module": "trend",
+      "x": 1290,
+      "y": 400,
+      "w": 520,
+      "h": 500,
+      "z": 4,
+      "hit": true,
+      "shape": "polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px))",
+      "config": {
+        "title": "趋势"
+      }
+    },
+    {
+      "id": "topics",
+      "type": "module",
+      "name": "话题推荐",
+      "module": "topics",
+      "x": 110,
+      "y": 930,
+      "w": 820,
+      "h": 104,
+      "z": 4,
+      "hit": true,
+      "config": {
+        "title": "话题推荐",
+        "limit": 3,
+        "compact": true
+      }
+    },
+    {
+      "id": "feed",
+      "type": "module",
+      "name": "实时信息流",
+      "module": "feed",
+      "x": 960,
+      "y": 930,
+      "w": 850,
+      "h": 104,
+      "z": 4,
+      "hit": true,
+      "config": {
+        "title": "实时信息流",
+        "limit": 3,
+        "compact": true
+      }
+    },
+    {
+      "id": "feather-art",
+      "type": "decoration",
+      "name": "紫蓝几何羽饰",
+      "placement": "back",
+      "x": 1460,
+      "y": -130,
+      "w": 580,
+      "h": 920,
+      "z": 20,
+      "src": "../skins/default/assets/decoration.svg",
+      "opacity": 0.34,
+      "hit": true
+    }
+  ]
+}
